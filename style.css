@@ -1,0 +1,195 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #ffd1dc, #fff0f5);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #74364e;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 18px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+    animation: pageEnter 0.9s ease;
+}
+
+.content {
+    background: rgba(255, 255, 255, 0.76);
+    padding: 40px 30px;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 650px;
+    box-shadow: 0 12px 40px rgba(206, 90, 130, 0.18);
+    border: 1px solid rgba(255,255,255,0.9);
+    animation: floatBox 3s ease-in-out infinite;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 7vw, 55px);
+    color: #d63384;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 21px;
+    color: #bd3976;
+    margin: 22px 0;
+}
+
+h3 {
+    color: #d63384;
+    margin: 15px 0;
+    font-size: 19px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 16px 0;
+    color: #704354;
+}
+
+.envelope {
+    font-size: 85px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+.emoji {
+    font-size: 75px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+.teddy {
+    animation: teddyDance 2s infinite ease-in-out;
+}
+
+.big-heart {
+    font-size: 90px;
+    animation: heartbeat 1.2s infinite;
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg, #ff5c9a, #e83e8c);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 6px 20px rgba(232, 62, 140, 0.3);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(232, 62, 140, 0.4);
+}
+
+.ending {
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    color: #d63384;
+    font-weight: 600;
+    margin-top: 25px;
+}
+
+.hug-message {
+    font-size: 23px;
+    font-family: 'Dancing Script', cursive;
+    color: #d63384;
+    font-weight: 700;
+    min-height: 35px;
+}
+
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    color: #ff5c9a;
+    animation: rise linear forwards;
+    opacity: 0.7;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes teddyDance {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg) translateY(-8px); }
+}
+
+@keyframes floatBox {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .content {
+        padding: 30px 20px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 13px 22px;
+    }
+}
